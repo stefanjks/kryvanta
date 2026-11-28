@@ -1,0 +1,415 @@
+# ============================================================
+#  Задания KRYVANTA. После изменения: /ksurv reload
+#  category: daily | weekly | special | event | community | settlement | profession
+#  type: PLAYTIME MINE COLLECT KILL FISH WALK HELP_NEWBIE EVENT VOTE HARVEST BREED CRAFT ENCHANT TRADE DUNGEON CONTRACT
+#  filter: список материалов/мобов/событий (пусто — любые). Для мобов есть метка MONSTER.
+#  always: true — задание есть всегда (не участвует в случайном выборе)
+#  Награда: reward (KRY) + xp (опыт заданий)
+# ============================================================
+
+settings:
+  daily-count: 5        # сколько ежедневных заданий в день (включая всегда активные)
+  weekly-count: 3
+  event-count: 2
+  community-count: 1
+  settlement-count: 2
+  profession-count: 1   # заданий в день для каждой профессии
+  seed: "kryvanta"
+
+quests:
+  # ---------------------------------------------------------- голосование (обязательное)
+  vote_kryvanta:
+    category: daily
+    type: VOTE
+    always: true
+    amount: 1
+    reward: 250
+    xp: 60
+    icon: POPPY
+    name: "❤️ Поддержи KRYVANTA!"
+    description:
+      - "Поддержи наш сервер! Перейди на Top-Minecrafter"
+      - "и проголосуй за KRYVANTA. Каждый голос помогает"
+      - "серверу подниматься в рейтинге и привлекать"
+      - "новых игроков!"
+
+  # ---------------------------------------------------------- ежедневные
+  daily_play30:
+    category: daily
+    type: PLAYTIME
+    amount: 30
+    reward: 60
+    xp: 25
+    icon: CLOCK
+    name: "Провести 30 минут на сервере"
+    description: ["Просто играй! АФК не считается."]
+  daily_iron:
+    category: daily
+    type: MINE
+    filter: [IRON_ORE]
+    amount: 64
+    reward: 150
+    xp: 40
+    icon: IRON_ORE
+    name: "Добыть 64 железной руды"
+    description: ["Только природная руда (обычная и глубинная)."]
+  daily_diamonds:
+    category: daily
+    type: COLLECT
+    filter: [DIAMOND]
+    amount: 32
+    reward: 300
+    xp: 70
+    weight: 4
+    icon: DIAMOND
+    name: "Собрать 32 алмаза"
+    description: ["Алмазы из природной руды, удача тоже считается."]
+  daily_monsters:
+    category: daily
+    type: KILL
+    filter: [MONSTER]
+    amount: 20
+    reward: 100
+    xp: 30
+    icon: IRON_SWORD
+    name: "Убить 20 монстров"
+    description: ["Мобы из спавнеров не засчитываются."]
+  daily_fish:
+    category: daily
+    type: FISH
+    filter: [COD, SALMON, TROPICAL_FISH, PUFFERFISH]
+    amount: 10
+    reward: 90
+    xp: 25
+    icon: FISHING_ROD
+    name: "Поймать 10 рыб"
+    description: ["Закинь удочку и отдохни у воды."]
+  daily_walk:
+    category: daily
+    type: WALK
+    amount: 5000
+    reward: 120
+    xp: 30
+    icon: LEATHER_BOOTS
+    name: "Пройти 5000 блоков"
+    description: ["Пешком, бегом или вплавь."]
+  daily_newbie:
+    category: daily
+    type: HELP_NEWBIE
+    amount: 1
+    reward: 150
+    xp: 40
+    weight: 6
+    icon: CAKE
+    name: "Помочь новичку"
+    description: ["Помоги новому игроку — когда он скажет", "спасибо через /rep <твой ник>, задание засчитается."]
+  daily_harvest:
+    category: daily
+    type: HARVEST
+    amount: 96
+    reward: 80
+    xp: 25
+    icon: WHEAT
+    name: "Собрать 96 единиц урожая"
+    description: ["Только спелый урожай."]
+  daily_coal:
+    category: daily
+    type: MINE
+    filter: [COAL_ORE]
+    amount: 48
+    reward: 70
+    xp: 20
+    icon: COAL_ORE
+    name: "Добыть 48 угольной руды"
+  daily_trade:
+    category: daily
+    type: TRADE
+    amount: 8
+    reward: 90
+    xp: 25
+    icon: EMERALD
+    name: "Совершить 8 сделок с жителями"
+
+  # ---------------------------------------------------------- еженедельные
+  weekly_play:
+    category: weekly
+    type: PLAYTIME
+    amount: 600
+    reward: 700
+    xp: 150
+    icon: CLOCK
+    name: "Провести 10 часов на сервере за неделю"
+  weekly_monsters:
+    category: weekly
+    type: KILL
+    filter: [MONSTER]
+    amount: 300
+    reward: 800
+    xp: 160
+    icon: DIAMOND_SWORD
+    name: "Убить 300 монстров"
+  weekly_diamond_ore:
+    category: weekly
+    type: MINE
+    filter: [DIAMOND_ORE]
+    amount: 48
+    reward: 900
+    xp: 180
+    icon: DIAMOND_ORE
+    name: "Добыть 48 алмазной руды"
+  weekly_walk:
+    category: weekly
+    type: WALK
+    amount: 40000
+    reward: 600
+    xp: 120
+    icon: COMPASS
+    name: "Пройти 40 000 блоков"
+  weekly_dungeon:
+    category: weekly
+    type: DUNGEON
+    amount: 2
+    reward: 700
+    xp: 160
+    icon: TRIAL_KEY
+    name: "Пройти 2 подземелья"
+  weekly_contract:
+    category: weekly
+    type: CONTRACT
+    amount: 3
+    reward: 500
+    xp: 120
+    icon: OAK_SIGN
+    name: "Выполнить 3 контракта игроков"
+  weekly_breed:
+    category: weekly
+    type: BREED
+    amount: 40
+    reward: 450
+    xp: 100
+    icon: WHEAT
+    name: "Развести 40 животных"
+
+  # ---------------------------------------------------------- особые (один раз)
+  special_netherite:
+    category: special
+    type: MINE
+    filter: [ANCIENT_DEBRIS]
+    amount: 32
+    reward: 3000
+    xp: 500
+    icon: ANCIENT_DEBRIS
+    name: "Охотник за обломками"
+    description: ["Добудь 32 древних обломка."]
+  special_explorer:
+    category: special
+    type: WALK
+    amount: 250000
+    reward: 3000
+    xp: 500
+    icon: FILLED_MAP
+    name: "Великий путешественник"
+    description: ["Пройди 250 000 блоков."]
+  special_fisher:
+    category: special
+    type: FISH
+    filter: [TREASURE]
+    amount: 25
+    reward: 2000
+    xp: 400
+    icon: NAUTILUS_SHELL
+    name: "Морской кладоискатель"
+    description: ["Вылови 25 сокровищ удочкой."]
+  special_enchanter:
+    category: special
+    type: ENCHANT
+    amount: 50
+    reward: 1500
+    xp: 300
+    icon: ENCHANTING_TABLE
+    name: "Чародей"
+    description: ["Зачаруй 50 предметов."]
+  special_dungeons:
+    category: special
+    type: DUNGEON
+    amount: 10
+    reward: 4000
+    xp: 600
+    icon: WITHER_SKELETON_SKULL
+    name: "Покоритель подземелий"
+    description: ["Пройди 10 подземелий."]
+
+  # ---------------------------------------------------------- события сервера
+  event_visit:
+    category: event
+    type: EVENT
+    always: true
+    amount: 1
+    reward: 200
+    xp: 50
+    icon: FIREWORK_ROCKET
+    name: "Посетить мероприятие"
+    description: ["Прими участие в любом событии сервера."]
+  event_three:
+    category: event
+    type: EVENT
+    amount: 3
+    reward: 600
+    xp: 150
+    icon: FIREWORK_STAR
+    name: "Завсегдатай событий"
+    description: ["Прими участие в 3 событиях за неделю."]
+  event_boss:
+    category: event
+    type: EVENT
+    filter: [WORLD_BOSS]
+    amount: 1
+    reward: 500
+    xp: 120
+    icon: WITHER_SKELETON_SKULL
+    name: "Вызов мировому боссу"
+  event_meteor:
+    category: event
+    type: EVENT
+    filter: [METEOR]
+    amount: 2
+    reward: 400
+    xp: 100
+    icon: MAGMA_BLOCK
+    name: "Охотник за метеоритами"
+
+  # ---------------------------------------------------------- задания сообщества (весь сервер вместе)
+  community_ores:
+    category: community
+    type: MINE
+    amount: 20000
+    min-contribution: 100
+    reward: 800
+    xp: 200
+    icon: BEACON
+    name: "Сообщество: 20 000 руды"
+    description: ["Весь сервер вместе добывает руду.", "Награда — всем, кто внёс вклад от 100."]
+  community_monsters:
+    category: community
+    type: KILL
+    filter: [MONSTER]
+    amount: 5000
+    min-contribution: 50
+    reward: 700
+    xp: 180
+    icon: BEACON
+    name: "Сообщество: очистим мир от 5000 монстров"
+    description: ["Награда — всем, кто убил от 50 монстров."]
+  community_votes:
+    category: community
+    type: VOTE
+    amount: 100
+    min-contribution: 3
+    reward: 600
+    xp: 150
+    icon: POPPY
+    name: "Сообщество: 100 голосов за неделю"
+    description: ["Голосуйте за KRYVANTA вместе!", "Награда — всем, кто проголосовал от 3 раз."]
+
+  # ---------------------------------------------------------- общие задания поселений
+  settle_ores:
+    category: settlement
+    type: MINE
+    amount: 2000
+    reward: 1500
+    xp: 400
+    icon: IRON_PICKAXE
+    name: "Поселение: добыть 2000 руды"
+  settle_harvest:
+    category: settlement
+    type: HARVEST
+    amount: 3000
+    reward: 1200
+    xp: 350
+    icon: HAY_BLOCK
+    name: "Поселение: собрать 3000 урожая"
+  settle_monsters:
+    category: settlement
+    type: KILL
+    filter: [MONSTER]
+    amount: 800
+    reward: 1300
+    xp: 350
+    icon: SHIELD
+    name: "Поселение: защитить земли от 800 монстров"
+  settle_play:
+    category: settlement
+    type: PLAYTIME
+    amount: 1500
+    reward: 1000
+    xp: 300
+    icon: CLOCK
+    name: "Поселение: 25 часов активной игры жителей"
+
+  # ---------------------------------------------------------- задания профессий
+  prof_miner_gold:
+    category: profession
+    profession: MINER
+    type: MINE
+    filter: [GOLD_ORE, REDSTONE_ORE, LAPIS_ORE]
+    amount: 40
+    reward: 150
+    xp: 40
+    icon: GOLD_ORE
+    name: "Шахтёр: 40 золотой, красной или лазуритовой руды"
+  prof_miner_deep:
+    category: profession
+    profession: MINER
+    type: MINE
+    filter: [DEEPSLATE_IRON_ORE, DEEPSLATE_DIAMOND_ORE, DEEPSLATE_GOLD_ORE]
+    amount: 32
+    reward: 160
+    xp: 40
+    icon: DEEPSLATE_IRON_ORE
+    name: "Шахтёр: 32 глубинные руды"
+  prof_farmer_harvest:
+    category: profession
+    profession: FARMER
+    type: HARVEST
+    amount: 200
+    reward: 150
+    xp: 40
+    icon: GOLDEN_HOE
+    name: "Фермер: собрать 200 урожая"
+  prof_farmer_breed:
+    category: profession
+    profession: FARMER
+    type: BREED
+    amount: 15
+    reward: 140
+    xp: 40
+    icon: WHEAT
+    name: "Фермер: развести 15 животных"
+  prof_fisher:
+    category: profession
+    profession: FISHER
+    type: FISH
+    amount: 25
+    reward: 150
+    xp: 40
+    icon: COD
+    name: "Рыбак: поймать 25 рыб или сокровищ"
+  prof_smith_iron:
+    category: profession
+    profession: SMITH
+    type: CRAFT
+    filter: [IRON_PICKAXE, IRON_SWORD, IRON_AXE, IRON_SHOVEL, IRON_HELMET, IRON_CHESTPLATE, IRON_LEGGINGS, IRON_BOOTS, SHIELD]
+    amount: 8
+    reward: 150
+    xp: 40
+    icon: ANVIL
+    name: "Кузнец: выковать 8 железных вещей"
+  prof_trader:
+    category: profession
+    profession: TRADER
+    type: TRADE
+    amount: 20
+    reward: 160
+    xp: 40
+    icon: EMERALD
+    name: "Торговец: 20 сделок с жителями"
