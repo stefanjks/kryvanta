@@ -20,6 +20,25 @@ jobs:
           name: Kryvanta
           path: plugin/target/Kryvanta-*.jar
 
+  survival:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: survival
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+          cache-dependency-path: survival/pom.xml
+      - run: mvn -B package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KryvantaSurvival
+          path: survival/target/KryvantaSurvival-*.jar
+
   web:
     runs-on: ubuntu-latest
     services:

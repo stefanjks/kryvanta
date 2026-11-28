@@ -1,0 +1,155 @@
+# ============================================================
+#  Достижения KRYVANTA. После изменения: /ksurv reload
+#  type: BALANCE SETTLEMENT DUNGEON PLAYTIME_HOURS BOSS VOTES DAILY QUESTS QUEST_LEVEL
+#        PROF_LEVEL CONTRACTS EVENTS REP METEOR NEWBIE_HELP
+#  title — титул (MiniMessage), cosmetic — трофей-голова, announce — объявить в чате и Discord
+# ============================================================
+
+achievements:
+  first_million:
+    name: "Первый миллион KRY"
+    description: "Накопи 1 000 000 KRY"
+    icon: GOLD_BLOCK
+    type: BALANCE
+    value: 1000000
+    reward: 0
+    title: "<gradient:#F5C542:#FFE3A3>Магнат</gradient>"
+    cosmetic: true
+    announce: true
+  first_settlement:
+    name: "Первое поселение"
+    description: "Основать поселение или вступить в него"
+    icon: BELL
+    type: SETTLEMENT
+    value: 1
+    reward: 300
+    title: "<#C9A26B>Поселенец"
+  first_dungeon:
+    name: "Первое найденное подземелье"
+    description: "Пройти секретное подземелье"
+    icon: TRIAL_KEY
+    type: DUNGEON
+    value: 1
+    reward: 500
+    title: "<#9FA8DA>Искатель"
+    cosmetic: true
+    announce: true
+  hours_100:
+    name: "100 часов на сервере"
+    description: "Провести на KRYVANTA 100 часов"
+    icon: CLOCK
+    type: PLAYTIME_HOURS
+    value: 100
+    reward: 2000
+    title: "<#7FD8FF>Старожил"
+    cosmetic: true
+    announce: true
+  world_boss:
+    name: "Победа над мировым боссом"
+    description: "Нанести весомый урон Повелителю Пустоты в победном бою"
+    icon: WITHER_SKELETON_SKULL
+    type: BOSS
+    value: 1
+    reward: 1000
+    title: "<#B388FF>Губитель Пустоты"
+    cosmetic: true
+    announce: true
+  votes_10:
+    name: "10 голосований за KRYVANTA"
+    description: "Проголосовать за сервер 10 раз"
+    icon: POPPY
+    type: VOTES
+    value: 10
+    reward: 1000
+    title: "<#FF6B8A>❤ Друг сервера"
+    announce: true
+  daily_30:
+    name: "30 выполненных ежедневных заданий"
+    description: "Выполнить 30 ежедневных заданий"
+    icon: WRITABLE_BOOK
+    type: DAILY
+    value: 30
+    reward: 1000
+    title: "<#7CFC8A>Трудяга"
+  quests_100:
+    name: "Мастер заданий"
+    description: "Выполнить 100 любых заданий"
+    icon: ENCHANTED_BOOK
+    type: QUESTS
+    value: 100
+    reward: 2500
+    title: "<#F5C542>Мастер заданий"
+    cosmetic: true
+  prof_10:
+    name: "Подмастерье"
+    description: "Достичь 10 уровня профессии"
+    icon: IRON_PICKAXE
+    type: PROF_LEVEL
+    value: 10
+    reward: 500
+  prof_25:
+    name: "Мастер своего дела"
+    description: "Достичь 25 уровня профессии"
+    icon: DIAMOND_PICKAXE
+    type: PROF_LEVEL
+    value: 25
+    reward: 1500
+    title: "<#FFD27A>Мастер"
+    announce: true
+  prof_50:
+    name: "Легенда ремесла"
+    description: "Достичь максимального уровня профессии"
+    icon: NETHERITE_PICKAXE
+    type: PROF_LEVEL
+    value: 50
+    reward: 5000
+    title: "<gradient:#FF9A3C:#F5C542>Легенда ремесла</gradient>"
+    cosmetic: true
+    announce: true
+  first_contract:
+    name: "Честная сделка"
+    description: "Выполнить первый контракт игрока"
+    icon: OAK_SIGN
+    type: CONTRACTS
+    value: 1
+    reward: 200
+  contracts_25:
+    name: "Надёжный подрядчик"
+    description: "Выполнить 25 контрактов"
+    icon: CHEST
+    type: CONTRACTS
+    value: 25
+    reward: 1500
+    title: "<#C9A26B>Подрядчик"
+  events_10:
+    name: "Душа компании"
+    description: "Поучаствовать в 10 событиях сервера"
+    icon: FIREWORK_ROCKET
+    type: EVENTS
+    value: 10
+    reward: 1000
+    title: "<#FFB3D9>Душа компании"
+  meteor_1:
+    name: "Звёздный шахтёр"
+    description: "Помочь разбить метеорит"
+    icon: MAGMA_BLOCK
+    type: METEOR
+    value: 1
+    reward: 300
+  rep_25:
+    name: "Уважаемый житель"
+    description: "Получить 25 уважения от игроков"
+    icon: EMERALD_BLOCK
+    type: REP
+    value: 25
+    reward: 1000
+    title: "<#7CFC8A>Уважаемый"
+  helper_10:
+    name: "Наставник"
+    description: "Помочь новичкам 10 раз"
+    icon: CAKE
+    type: NEWBIE_HELP
+    value: 10
+    reward: 1000
+    title: "<#7FD8FF>Наставник"
+    announce: true

@@ -1,0 +1,81 @@
+name: KryvantaSurvival
+version: ${project.version}
+main: net.kryvanta.survival.KSPlugin
+api-version: '1.21'
+author: KRYVANTA
+description: "✦ KRYVANTA ✦ — задания, голосование, события, поселения, контракты, подземелья, профессии, профиль и достижения"
+softdepend: [Vault, Essentials, LuckPerms, PlaceholderAPI, WorldGuard, Votifier, NuVotifier, VotifierPlus, Multiverse-Core]
+
+commands:
+  menu:
+    description: Главное меню KRYVANTA
+    aliases: [kmenu]
+  quests:
+    description: Задания
+    aliases: [quest, zadaniya]
+  daily:
+    description: Ежедневные задания
+  vote:
+    description: Голосование за KRYVANTA на Top-Minecrafter
+    usage: /vote [check|request]
+    aliases: [golos]
+  events:
+    description: Глобальные события
+    usage: /events [join|leave]
+  settlement:
+    description: Поселения
+    usage: /settlement [create|invite|accept|leave|kick|promote|demote|transfer|desc|deposit|withdraw|claim|unclaim|info|disband]
+    aliases: [poselenie, sett]
+  contracts:
+    description: Доска контрактов
+    usage: /contracts [mine|create]
+    aliases: [orders]
+  contract:
+    description: Создать контракт
+    usage: /contract <gather|deliver|find> <кол-во> <награда> | /contract build <награда> <описание>
+  dungeon:
+    description: Секретные подземелья
+    usage: /dungeon [invite|accept|leave|start]
+    aliases: [dungeons]
+  profession:
+    description: Профессии
+    usage: /profession [шахтёр|фермер|рыбак|кузнец|торговец]
+    aliases: [prof, jobs]
+  achievements:
+    description: Достижения и титулы
+    aliases: [ach]
+  profile:
+    description: Профиль игрока
+    usage: /profile [ник]
+  leaders:
+    description: Топ игроков
+    aliases: [ktop, leaderboard]
+  rep:
+    description: Выразить уважение игроку
+    usage: /rep <ник>
+  ksurv:
+    description: Администрирование KryvantaSurvival
+    usage: /ksurv <reload|status|event|stream|vote|contract|settlement|dungeon|bypass|ledger>
+
+permissions:
+  kryvanta.survival.use:
+    description: Доступ к меню и командам игроков
+    default: true
+  kryvanta.survival.settlement.create:
+    description: Основание поселений
+    default: true
+  kryvanta.survival.contract.create:
+    description: Создание контрактов
+    default: true
+  kryvanta.survival.vote.approve:
+    description: Подтверждение заявок на голос
+    default: op
+  kryvanta.survival.stream:
+    description: Запуск разрешённых событий со стрима (/ksurv stream)
+    default: op
+  kryvanta.survival.admin:
+    description: Администрирование (события, споры, обход защиты, журнал)
+    default: op
+    children:
+      kryvanta.survival.vote.approve: true
+      kryvanta.survival.stream: true
