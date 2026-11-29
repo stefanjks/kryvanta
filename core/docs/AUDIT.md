@@ -2,7 +2,9 @@
 
 Дата: 29.11.2026. Сервер: `Blogger_Finch39_20` (Nexuz #624), Paper **1.21.11-132**, Java 25, offline-mode.
 Как проверял: консоль (`plugins`, `version`, `help`, `lp`), файлы `plugins/*`, `logs/latest.log`, конфиги.
-Ничего не удалял и не отключал.
+Ничего не удалял и не отключал до подтверждения владельца.
+
+**После подтверждения (29.11, вечер):** бэкап `before-kryvanta-core-2-2026-11-29` (16,9 ГБ) и экспорт LuckPerms; удалены неактивные `KryvantaCore-1.1.0.jar.bak` и `KryvantaCore-1.2.0.jar.1`; установлен Plasmo Voice 2.1.17, игрокам выданы `pv.activation.proximity`, `pv.list`, `pv.reconnect`, Helper — `pv.mute`, `pv.mutelist`. Загрузить jar KRYVANTA CORE через панель не удалось: Nexuz отклоняет любые `.jar` (ошибка 500), поэтому StaffSystem оставлен включённым до загрузки нового плагина.
 
 ## 0. Что сломано прямо сейчас
 
@@ -96,7 +98,7 @@
 |---|---|---|
 | StaffSystem 1.0.0 | Все функции в 2.0. Занимает `/work`, `/staffmenu`, `/ownermenu`, `/sc`, `/setrole` — без отключения 2.0 не сможет взять эти команды | 3 записи тюрьмы переношу в базу 2.0. Роли owner у тех же 3 игроков уже есть в LuckPerms |
 | `KryvantaCore-1.1.0.jar.bak`, `KryvantaCore-1.2.0.jar.1` | Заменяет 2.0, не загружаются | Нет. Папку `plugins/KryvantaCore` с базой **оставляю** |
-| Папка `PlasmoVoice` | jar нет, голосовой чат — Simple Voice Chat | Нет |
+| ~~Папка `PlasmoVoice`~~ | **Не удалять:** по просьбе владельца поставлен Plasmo Voice 2.1.17 (UDP на порту игры 41058), папка с его config.toml используется | — |
 | InvSee 1.1.0 (`/inv`) | Дублирует `/invsee` и `/enderchest` из Essentials | Им пользуется владелец. Решай сам |
 | NEARAntiCheat 1.0.0 | Второй античит рядом с Grim | Не знаю, что он ловит такого, чего не ловит Grim. Предлагаю сначала посмотреть его журнал |
 
