@@ -69,6 +69,7 @@ public final class CommandGuard implements Listener {
     private final Map<UUID, Deque<Long>> recent = new ConcurrentHashMap<>();
     private final Map<UUID, Long> macroUntil = new ConcurrentHashMap<>();
     private final List<PluginCommand> wrapped = new ArrayList<>();
+    private boolean loggedOnce;
 
     public CommandGuard(KryvantaCore plugin, CommandRules rules) {
         this.plugin = plugin;
@@ -379,6 +380,7 @@ public final class CommandGuard implements Listener {
     /** Обернуть исполнителей команд других плагинов, для которых есть правила. */
     public void wrapAll() {
         Set<Command> seen = new HashSet<>();
+        int added = 0;
         for (Command c : Bukkit.getCommandMap().getKnownCommands().values()) {
             if (!seen.add(c) || !(c instanceof PluginCommand pc) || pc.getPlugin() == plugin) continue;
             boolean controlled = rules.hasName(pc.getName());
@@ -388,8 +390,13 @@ public final class CommandGuard implements Listener {
             if (ex instanceof GuardedExecutor) continue;
             pc.setExecutor(new GuardedExecutor(this, ex));
             wrapped.add(pc);
+            added++;
         }
-        plugin.getLogger().info("Command Permission Manager: под защитой " + wrapped.size() + " команд других плагинов.");
+        // Пишем в лог только когда появились новые команды — иначе при запуске сервера строка повторяется на каждый плагин.
+        if (added > 0 || !loggedOnce) {
+            loggedOnce = true;
+            plugin.getLogger().info("Command Permission Manager: под защитой " + wrapped.size() + " команд других плагинов.");
+        }
     }
 
     public void unwrapAll() {
