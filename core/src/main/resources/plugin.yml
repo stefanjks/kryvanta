@@ -1,0 +1,180 @@
+name: KryvantaCore
+version: '${project.version}'
+main: net.kryvanta.kcore.KryvantaCore
+api-version: '1.21'
+description: 'KRYVANTA CORE 2.0 — Staff Mode, меню должностей, контроль команд, рабочее время персонала'
+authors: [KRYVANTA]
+website: https://kryvanta-lilac.vercel.app
+softdepend: [LuckPerms, TAB, PlaceholderAPI, Essentials, GrimAC, Kryvanta, CoreProtect, PlasmoVoice]
+
+commands:
+  work:
+    description: Рабочий режим персонала (KRYVANTA STAFF SYSTEM)
+    usage: /work
+    aliases: [staffmode]
+  ownermenu:
+    description: Меню владельца
+  techadminmenu:
+    description: Меню TechAdmin
+  sradminmenu:
+    description: Меню SRAdmin
+  adminmenu:
+    description: Меню Admin
+  modmenu:
+    description: Меню Moderator
+    aliases: [moderatormenu]
+  helpermenu:
+    description: Меню Helper
+  techmenu:
+    description: Меню Tech
+  stafftime:
+    description: Рабочее время персонала (Owner Staff Analytics)
+    usage: /stafftime [today|yesterday|week|month|all|online|grant|revoke]
+  staffchat:
+    description: Чат персонала
+    usage: /staffchat <сообщение>
+    aliases: [sc, ksc]
+  report:
+    description: Пожаловаться на игрока
+    usage: /report <ник> [причина]
+  reports:
+    description: Жалобы игроков
+    usage: /reports [номер|all]
+  freeze:
+    description: Заморозить игрока для проверки
+    usage: /freeze <ник> [минуты] [причина]
+  unfreeze:
+    description: Разморозить игрока
+    usage: /unfreeze <ник>
+  playerinfo:
+    description: Профиль игрока
+    usage: /playerinfo <ник>
+    aliases: [pinfo]
+  warn:
+    description: Предупреждение игроку
+    usage: /warn <ник> <причина>
+  history:
+    description: История наказаний игрока
+    usage: /history <ник>
+    aliases: [phistory]
+  tempmute:
+    description: Временный мут (через Essentials)
+    usage: /tempmute <ник> <время> [причина]
+  setrole:
+    description: Назначить или снять должность (через LuckPerms)
+    usage: /setrole <ник> <должность|none>
+    aliases: [staffrole]
+  staffnote:
+    description: Внутренняя заметка об игроке
+    usage: /staffnote <ник> <текст>
+    aliases: [snote]
+  ipbind:
+    description: Привязать IP сотрудника
+    usage: /ipbind <ник> <ip>
+  ipunbind:
+    description: Снять привязку IP сотрудника
+    usage: /ipunbind <ник>
+  kcore:
+    description: KRYVANTA CORE — статус, перезагрузка, самопроверка
+    usage: /kcore [status|reload|selftest]
+    aliases: [kryvantacore]
+
+permissions:
+  kryvanta.report:
+    description: /report — жалоба на игрока
+    default: true
+  kryvanta.work:
+    description: Вход в рабочий режим /work
+    default: false
+  kryvanta.menu.helper: {default: false}
+  kryvanta.menu.moderator: {default: false}
+  kryvanta.menu.admin: {default: false}
+  kryvanta.menu.sradmin: {default: false}
+  kryvanta.menu.tech: {default: false}
+  kryvanta.menu.techadmin: {default: false}
+  kryvanta.menu.owner: {default: false}
+  kryvanta.staffchat: {default: false}
+  kryvanta.staff.notify: {default: false}
+  kryvanta.freeze: {default: false}
+  kryvanta.punish.info: {default: false}
+  kryvanta.punish.info.full: {default: false}
+  kryvanta.punish.warn: {default: false}
+  kryvanta.punish.mute: {default: false}
+  kryvanta.punish.history: {default: false}
+  kryvanta.punish.revoke: {default: false}
+  kryvanta.reports: {default: false}
+  kryvanta.anticheat.alerts: {default: false}
+  kryvanta.notes: {default: false}
+  kryvanta.setrole: {default: false}
+  kryvanta.staff.manage: {default: false}
+  kryvanta.staff.control: {default: false}
+  kryvanta.staff.alerts: {default: false}
+  kryvanta.tech: {default: false}
+  kryvanta.tech.admin: {default: false}
+
+  kryvanta.bundle.helper:
+    description: Всё для Helper
+    default: false
+    children:
+      kryvanta.work: true
+      kryvanta.menu.helper: true
+      kryvanta.staffchat: true
+      kryvanta.staff.notify: true
+      kryvanta.freeze: true
+      kryvanta.punish.info: true
+      kryvanta.anticheat.alerts: true
+  kryvanta.bundle.moderator:
+    description: Всё для Moderator
+    default: false
+    children:
+      kryvanta.bundle.helper: true
+      kryvanta.menu.moderator: true
+      kryvanta.reports: true
+      kryvanta.punish.warn: true
+      kryvanta.punish.mute: true
+      kryvanta.punish.history: true
+  kryvanta.bundle.admin:
+    description: Всё для Admin
+    default: false
+    children:
+      kryvanta.bundle.moderator: true
+      kryvanta.menu.admin: true
+      kryvanta.punish.info.full: true
+  kryvanta.bundle.sradmin:
+    description: Всё для SRAdmin
+    default: false
+    children:
+      kryvanta.bundle.admin: true
+      kryvanta.menu.sradmin: true
+      kryvanta.punish.revoke: true
+      kryvanta.notes: true
+      kryvanta.setrole: true
+      kryvanta.staff.manage: true
+      kryvanta.staff.control: true
+      kryvanta.staff.alerts: true
+  kryvanta.bundle.tech:
+    description: Всё для Tech
+    default: false
+    children:
+      kryvanta.work: true
+      kryvanta.menu.tech: true
+      kryvanta.staffchat: true
+      kryvanta.staff.notify: true
+      kryvanta.tech: true
+  kryvanta.bundle.techadmin:
+    description: Всё для TechAdmin
+    default: false
+    children:
+      kryvanta.bundle.tech: true
+      kryvanta.menu.techadmin: true
+      kryvanta.tech.admin: true
+      kryvanta.setrole: true
+      kryvanta.staff.manage: true
+      kryvanta.staff.control: true
+  kryvanta.bundle.owner:
+    description: Всё KRYVANTA CORE (у owner в LuckPerms обычно уже есть *)
+    default: false
+    children:
+      kryvanta.bundle.sradmin: true
+      kryvanta.bundle.techadmin: true
+      kryvanta.menu.owner: true

@@ -1,0 +1,35 @@
+lp group default permission set * false
+lp group default permission set essentials.msg true
+lp group default permission set kryvanta.report true
+lp creategroup helper
+lp group helper setweight 20
+lp group helper meta setprefix 20 "&a[Хелпер] "
+lp group helper permission set essentials.mute true
+lp group helper permission set essentials.kick true
+lp group helper permission set essentials.give true
+lp group helper permission set minecraft.command.give true
+lp group helper permission set essentials.gamemode true
+lp group helper permission set minecraft.command.gamemode true
+lp group helper permission set bukkit.command.restart true
+lp creategroup moderator
+lp group moderator parent add helper
+lp group moderator setweight 30
+lp group moderator meta setprefix 30 "&9[Модератор] "
+lp group moderator permission set essentials.ban true
+lp group moderator permission set essentials.tempban true
+lp group moderator permission set essentials.unban true
+lp group moderator permission set essentials.tp true
+lp group moderator permission set essentials.gamemode.spectator true
+lp group moderator permission set essentials.gamemode.creative true
+lp creategroup admin
+lp group admin parent add moderator
+lp group admin meta setprefix 40 "&c[Админ] "
+lp group admin permission set essentials.* true
+lp group admin permission set minecraft.command.* true
+lp group admin permission set luckperms.user.parent.add true
+lp group admin permission set luckperms.user.permission.set true
+lp creategroup owner
+lp group owner parent add admin
+lp group owner setweight 100
+lp group owner meta setprefix 100 "&4[Владелец] "
+lp group owner permission set * true
