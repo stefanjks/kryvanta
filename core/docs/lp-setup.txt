@@ -1,0 +1,39 @@
+# KRYVANTA CORE 2.0 — команды LuckPerms (только добавляют, ничего не сбрасывают)
+# Выполнять в консоли сервера построчно. Перед этим: lp export before-kryvanta-core-2
+
+# --- новые группы должностей
+lp creategroup sradmin
+lp group sradmin setdisplayname Ст.Админ
+lp group sradmin parent add admin
+lp group sradmin setweight 50
+lp group sradmin meta setprefix 50 "&5[Ст. Админ] "
+lp creategroup tech
+lp group tech setdisplayname Тех
+lp group tech parent add default
+lp group tech setweight 25
+lp group tech meta setprefix 25 "&b[Тех] "
+lp creategroup techadmin
+lp group techadmin setdisplayname ТехАдмин
+lp group techadmin parent add tech
+lp group techadmin setweight 60
+lp group techadmin meta setprefix 60 "&3[ТехАдмин] "
+# у admin не было веса (meta weight=30, как у moderator)
+lp group admin setweight 40
+
+# --- права KRYVANTA CORE (наборы, см. plugin.yml)
+lp group helper permission set kryvanta.bundle.helper true
+lp group moderator permission set kryvanta.bundle.moderator true
+lp group admin permission set kryvanta.bundle.admin true
+lp group sradmin permission set kryvanta.bundle.sradmin true
+lp group tech permission set kryvanta.bundle.tech true
+lp group techadmin permission set kryvanta.bundle.techadmin true
+lp group owner permission set kryvanta.bundle.owner true
+
+# --- команды Essentials, которых по ТЗ не хватало должностям
+lp group helper permission set essentials.togglejail true
+lp group helper permission set essentials.togglejail.offline true
+lp group moderator permission set essentials.vanish true
+lp group moderator permission set essentials.invsee true
+lp group moderator permission set essentials.enderchest.others true
+lp group admin permission set essentials.banip true
+lp group admin permission set essentials.unbanip true

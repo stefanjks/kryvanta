@@ -9,6 +9,8 @@
 ```
 kryvanta/
 ├── plugin/   Paper-плагин Kryvanta (Java 21, Maven): префиксы/TAB/скорборд + KRYVANTA VIP
+├── core/     Paper-плагин KRYVANTA CORE 2.0: Staff Mode /work, меню должностей, контроль команд,
+│             рабочее время персонала /stafftime (см. core/README.md)
 ├── web/      Сайт и REST API (Next.js 16, React 19, TypeScript, Tailwind 4, Prisma 6, PostgreSQL)
 │   ├── prisma/            схема БД, миграции, seed
 │   ├── src/server/        бизнес-логика (заказы, платежи, VIP, блогеры, рефералы, выплаты, API плагина)

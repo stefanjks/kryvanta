@@ -1,0 +1,131 @@
+# ============================================================================
+#  ✦ KRYVANTA CORE 2.0 ✦ — Staff Mode, меню должностей, контроль команд,
+#  рабочее время персонала. Правила команд — в commands.yml.
+# ============================================================================
+config-version: 2
+
+# Часовой пояс для отображения времени и границ суток в статистике.
+# В базе время всегда хранится в UTC.
+timezone: "Europe/Moscow"
+
+# Должности → группы LuckPerms. Должность определяется по группам, в которых
+# игрок состоит напрямую (самая старшая побеждает). Можно указать несколько групп.
+# prefix — обычный префикс (только для подсказок в меню; в табе остаётся префикс LuckPerms),
+# work-prefix — префикс в табе и над головой, пока сотрудник в рабочем режиме.
+roles:
+  owner:
+    groups: [owner]
+    work-prefix: "&4&l[OWNER WORK] &r"
+  techadmin:
+    groups: [techadmin]
+    work-prefix: "&3&l[TECHADMIN WORK] &r"
+  sradmin:
+    groups: [sradmin]
+    work-prefix: "&5&l[SRADMIN WORK] &r"
+  admin:
+    groups: [admin]
+    work-prefix: "&c&l[ADMIN WORK] &r"
+  moderator:
+    groups: [moderator]
+    work-prefix: "&9&l[MOD WORK] &r"
+  tech:
+    groups: [tech]
+    work-prefix: "&b&l[TECH WORK] &r"
+  helper:
+    groups: [helper]
+    work-prefix: "&a&l[HELPER WORK] &r"
+
+staff-mode:
+  # При выходе из Staff Mode вернуть игровой режим, полёт, vanish (если менялись на смене)
+  restore-gamemode: true
+  restore-flight: true
+  unvanish-on-exit: true
+  # Вернуть на место, где начиналась смена (защита от «телепорта по работе»)
+  restore-location: false
+  # Игроки не могут бить сотрудника на смене
+  protect-from-players: true
+  # Owner тоже должен быть в рабочем режиме для служебных команд
+  owner-requires-work: true
+  # Меню должностей открываются только на смене
+  menus-require-work: true
+  # Сообщать персоналу о начале и конце смены
+  announce-to-staff: true
+  # Подозрительно частое включение/выключение: столько смен за окно
+  toggle-alert:
+    max-toggles: 6
+    window-minutes: 60
+  # Привязка IP (/ipbind): с чужого IP рабочий режим не включится
+  ip-binding: true
+
+security:
+  # Командные блоки и вагонетки с ними: block — служебные команды запрещены, allow — не проверять
+  command-blocks: block
+  # Нельзя наказать сотрудника равной или старшей должности
+  protect-staff-targets: true
+  # Защита от макросов: столько служебных команд за окно → пауза
+  macro:
+    max-commands: 12
+    window-seconds: 10
+    cooldown-seconds: 30
+  # Подозрительные действия сотрудников
+  denied-alert:
+    count: 3
+    window-minutes: 10
+  mass-punish-alert:
+    count: 10
+    window-minutes: 10
+  # Только если LuckPerms не установлен: OP считается Owner (иначе без LuckPerms должностей нет)
+  fallback-op-is-owner: true
+
+integrations:
+  luckperms-context: true   # контекст kryvanta-work=true/false для прав «только на смене»
+  tab: true                 # рабочий префикс через API TAB (LuckPerms не меняется)
+  tab-fallback: playerlist  # если TAB нет: playerlist (имя в табе) или none
+  placeholderapi: true      # %kcore_work%, %kcore_role%, %kcore_prefix%, %kcore_worktime_today%
+  essentials: true          # проверка мута/тюрьмы/vanish через Essentials
+  grim: true                # приём флагов Grim (kryvanta acflag …) и уведомления персонала
+
+reports:
+  cooldown-seconds: 60
+  max-per-hour: 5
+  max-per-day: 15
+  duplicate-window-minutes: 30
+  max-description: 200
+  max-rejected: 5
+  rejected-window-days: 7
+  categories: ["Читы", "Гриф", "Оскорбления", "Спам и реклама", "Баги", "Другое"]
+
+warns:
+  expire-days: 30
+  notify-at: 3
+
+freeze:
+  allowed-commands: [msg, tell, w, r, reply, m, whisper, helpop, mail, login, l]
+  # Команда консоли, если замороженный вышел (пусто — только уведомление). {player} — ник
+  on-quit-command: ""
+  message: "&b&lВЫ ЗАМОРОЖЕНЫ &7— не выходите с сервера и следуйте указаниям администрации."
+
+# Тюрьма Essentials для кнопки «Тюрьма» в меню
+jail-name: "jail"
+
+reasons:
+  mute: ["Нарушение правил чата", "Оскорбления", "Спам", "Реклама", "Флуд"]
+  kick: ["Неадекватное поведение", "Нарушение правил", "АФК-ферма"]
+  warn: ["Нарушение правил чата", "Неадекватное поведение", "Использование багов", "Мелкий гриф", "Последнее предупреждение"]
+  ban: ["Читы", "Гриф", "Обход наказания", "Оскорбление проекта", "Мошенничество"]
+  jail: ["Гриф", "Нарушение правил", "Проверка"]
+
+durations:
+  mute: ["10m", "30m", "1h", "6h", "1d"]
+  ban: ["1d", "3d", "7d", "30d", "perm"]
+  jail: ["10m", "30m", "1h", "1d"]
+
+daily-report:
+  enabled: true
+  # Отправить владельцу в игре, когда он зайдёт
+  notify-owners: true
+
+grim:
+  # Уведомить персонал на смене, если у игрока столько флагов за окно
+  notify-threshold: 5
+  window-minutes: 10

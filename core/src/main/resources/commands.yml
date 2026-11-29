@@ -1,0 +1,120 @@
+# ============================================================================
+#  KRYVANTA CORE — Command Permission Manager
+#
+#  Ключ — настоящее имя команды (как в plugin.yml её плагина). Алиасы находятся
+#  автоматически: /essentials:ban, /eban, /ban — это одна команда «ban».
+#  Команды, которых здесь нет, KRYVANTA CORE не трогает.
+#
+#  role:   минимальная должность (HELPER, MODERATOR, ADMIN, SRADMIN, TECH, TECHADMIN, OWNER).
+#          Старшие в той же ветке тоже проходят. OWNER проходит везде.
+#  roles:  вместо role — список должностей из разных веток (любая из них и старше)
+#  work:   нужен рабочий режим /work (по умолчанию true)
+#  punish: тип наказания для статистики (ban, tempban, ipban, mute, tempmute, kick, jail, warn, freeze)
+#  target: номер аргумента с ником цели (0 — первый): защита сотрудников и учёт наказаний
+#  special: gamemode — по режиму (спектатор с Moderator, остальное только Owner);
+#           mute-toggle — /mute по уже замученному снимает мут, это может только Admin
+#
+#  Право LuckPerms самой команды проверяет её плагин. KRYVANTA CORE добавляет к нему
+#  должность, рабочий режим и правила безопасности.
+# ============================================================================
+
+commands:
+  # ---------------- HELPER
+  mute:        {role: HELPER, punish: mute, target: 0, special: mute-toggle}
+  kick:        {role: HELPER, punish: kick, target: 0}
+  togglejail:  {role: HELPER, punish: jail, target: 0}      # /jail и /unjail (Essentials)
+  freeze:      {role: HELPER, punish: freeze, target: 0}
+  unfreeze:    {role: HELPER, target: 0}
+  staffchat:   {roles: [HELPER, TECH]}                       # work: false — писать и вне смены
+  playerinfo:  {role: HELPER}
+  vmute:       {role: HELPER, punish: mute, target: 0}        # Plasmo Voice: мут голоса
+  vmutelist:   {role: HELPER}
+  co:          {role: HELPER}                                # CoreProtect: инспектор и поиск
+  core:        {role: HELPER}
+  coreprotect: {role: HELPER}
+  grim:        {role: HELPER}                                # alerts/history/spectate — права Grim
+
+  # ---------------- MODERATOR
+  tempmute:    {role: MODERATOR, punish: tempmute, target: 0}
+  warn:        {role: MODERATOR, punish: warn, target: 0}
+  history:     {role: MODERATOR}
+  reports:     {role: MODERATOR}
+  vanish:      {role: MODERATOR}
+  invsee:      {role: MODERATOR, target: 0}
+  enderchest:  {role: MODERATOR, target: 0}
+  inv:         {role: MODERATOR, target: 0}                  # плагин InvSee
+  inventoryrollbackplus: {role: MODERATOR}
+  ir:          {role: MODERATOR}
+  socialspy:   {role: MODERATOR}
+  gamemode:    {special: gamemode}
+
+  # ---------------- ADMIN
+  ban:         {role: ADMIN, punish: ban, target: 0}
+  tempban:     {role: ADMIN, punish: tempban, target: 0}
+  banip:       {role: ADMIN, punish: ipban, target: 0}
+  unban:       {role: ADMIN}
+  unbanip:     {role: ADMIN}
+  vunmute:     {role: ADMIN, target: 0}                       # Plasmo Voice
+  unmute:      {role: ADMIN, target: 0}
+  tp:          {role: ADMIN}
+  tphere:      {role: ADMIN, target: 0}
+  tppos:       {role: ADMIN}
+  heal:        {role: ADMIN}
+  feed:        {role: ADMIN}
+  clearinventory: {role: ADMIN, target: 0}
+  teleport:    {role: ADMIN}                                 # minecraft:tp
+  tpo:         {role: ADMIN}
+  tpohere:     {role: ADMIN, target: 0}
+
+  # ---------------- SRADMIN / TECHADMIN (что именно можно — проверяет сама команда)
+  setrole:     {roles: [SRADMIN, TECHADMIN]}
+  staffnote:   {role: SRADMIN}
+
+  # ---------------- OWNER
+  op:          {role: OWNER}
+  deop:        {role: OWNER}
+  luckperms:   {role: OWNER}                                 # /lp, /luckperms, /perms
+  give:        {role: OWNER}
+  effect:      {role: OWNER}
+  potion:      {role: OWNER}
+  tpall:       {role: OWNER}
+  stop:        {role: OWNER}
+  restart:     {role: OWNER}
+  reload:      {role: OWNER}
+  execute:     {role: OWNER}
+  sudo:        {role: OWNER}
+  whitelist:   {role: OWNER}
+  eco:         {role: OWNER}
+  essentials:  {role: OWNER}
+  kill:        {role: OWNER}
+  item:        {role: OWNER}
+  enchant:     {role: OWNER}
+  xp:          {role: OWNER}
+  experience:  {role: OWNER}
+  god:         {role: OWNER}
+  fly:         {role: OWNER}
+  speed:       {role: OWNER}
+  ipbind:      {role: OWNER}
+  ipunbind:    {role: OWNER}
+  kcore:       {roles: [HELPER, TECH]}                       # подкоманды проверяются отдельно
+  paper:       {role: OWNER}
+  vreload:     {role: OWNER}
+  spigot:      {role: OWNER}
+  pardon:      {role: ADMIN}
+  pardon-ip:   {role: ADMIN}
+  ban-ip:      {role: ADMIN, punish: ipban, target: 0}
+
+# Правила по введённому названию — для алиасов, которые меняют смысл команды.
+labels:
+  unmute:   {role: ADMIN, target: 0}
+  eunmute:  {role: ADMIN, target: 0}
+  unjail:   {role: HELPER, target: 0}
+  eunjail:  {role: HELPER, target: 0}
+
+gamemode:
+  # Спектатор (3)
+  spectator-role: MODERATOR
+  # Выживание, творческий, приключение (0, 1, 2) — только Owner
+  other-modes-role: OWNER
+  # Менять режим другому игроку
+  others-role: OWNER
